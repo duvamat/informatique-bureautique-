@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Formatech – Informatique bureautique</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1c2333;--mut:#5d667a;--pri:#1a56db;--pri2:#e8efff;--ok:#16a34a;--bad:#dc2626;--bd:#e2e6ef}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#182032;--tx:#eef1f8;--mut:#9aa5bd;--pri:#6b9bff;--pri2:#1f2c4a;--ok:#4ade80;--bad:#f87171;--bd:#2a3550}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
+header{background:var(--pri);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem}header p{margin:2px 0 0;opacity:.9;font-size:.9rem}
+.bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:10px;overflow:hidden}
+.pbar{display:flex;align-items:center;gap:10px;margin-top:10px}.pbar b{min-width:48px;font-size:1.05rem}.pbar .bar{flex:1;margin-top:0}
+.bar{position:relative}.bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(14.2857% - 2px),rgba(0,0,0,.35) calc(14.2857% - 2px),rgba(0,0,0,.35) 14.2857%)}
+.bar i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+.wrap{max-width:760px;margin:20px auto;padding:0 14px}
+.card,main{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px}
+h2{margin-top:0;color:var(--pri)}
+label{display:block;font-size:.9rem;margin:12px 0 4px;color:var(--mut)}
+input{width:100%;padding:12px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:1rem}
+.tabs{display:flex;gap:8px;margin-bottom:8px}
+.tabs button{flex:1;padding:10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+.tabs button.on{background:var(--pri2);border-color:var(--pri);font-weight:600}
+.btn{display:inline-block;margin-top:16px;padding:12px 18px;border-radius:8px;border:0;background:var(--pri);color:#fff;font-size:1rem;cursor:pointer;text-decoration:none}
+.wa{background:#16a34a}
+.msg{color:var(--bad);margin-top:10px;min-height:1.2em}
+.mut{color:var(--mut);font-size:.9rem}
+nav button{display:block;width:100%;text-align:left;background:var(--pri2);color:var(--tx);border:1px solid var(--pri);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:.95rem;font-weight:600}
+.tag{font-size:.8rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+main ul{padding-left:20px}main li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem}
+th,td{border:1px solid var(--bd);padding:8px;text-align:left;vertical-align:top}th{background:var(--pri2)}
+.voice{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.voice button{padding:8px 14px;border-radius:20px;border:1px solid var(--pri);background:var(--pri2);color:var(--pri);cursor:pointer;font-size:.9rem}
+.voice select{padding:7px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+.q{margin:18px 0;padding:14px;border:1px solid var(--bd);border-radius:10px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;font-size:.95rem}
+.opt.good{border-color:var(--ok);background:var(--pri2);font-weight:600}.opt.bad{border-color:var(--bad)}
+.fb{margin-top:6px;font-size:.92rem}
+.act-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.act-row button{padding:10px 16px;border-radius:8px;border:1px solid var(--pri);background:var(--card);color:var(--pri);cursor:pointer;font-size:.95rem}
+.act-row .go{background:var(--pri);color:#fff}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;margin-top:16px;font-size:.85rem}
+
+h3{color:var(--pri);margin:24px 0 4px;font-size:1.05rem}
+.ans{width:100%;margin:6px 0;padding:10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+textarea.ans{resize:vertical}
+.btn2{padding:9px 16px;border-radius:8px;border:0;background:var(--pri);color:#fff;cursor:pointer;margin-top:6px;font-size:.95rem}
+.act-row .go:disabled{opacity:.4;cursor:not-allowed}
+
+.ill{width:100%;max-width:520px;height:auto;display:block;margin:10px auto 16px;background:var(--pri2);border-radius:12px}
+.ill .ib{fill:var(--card);stroke:var(--pri);stroke-width:2}.ill .ip{fill:var(--pri);stroke:var(--pri);stroke-width:2}.ill .ig{fill:var(--ok);stroke:var(--ok);stroke-width:2}
+.ill .ia{stroke:var(--pri);stroke-width:3;fill:none}.ill .il{stroke:var(--bd);stroke-width:6;stroke-linecap:round}
+.ill .it{fill:var(--tx);font:600 15px system-ui,Arial,sans-serif}.ill .iw{fill:#fff;font:700 15px system-ui,Arial,sans-serif}.ill .is{fill:var(--mut);font:14px system-ui,Arial,sans-serif}
+.vid{margin:18px 0;padding:14px;border:2px dashed var(--pri);border-radius:12px;background:var(--pri2)}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;margin-top:10px}
+.vid a{color:var(--pri)}.vid .btn{color:#fff}</style>
+</head>
+<body>
+<header>
+  <h1>Formatech · Informatique bureautique</h1>
+  <p>6 modules · Certificat de réussite DUVAMAT</p>
+  <div class="pbar"><b id="pct">0 %</b><div class="bar"><i id="prog"></i></div></div>
+  <div id="plabel" style="font-size:.85rem;margin-top:6px"></div>
+</header>
+<div class="wrap"><div id="cours"><nav id="menu"></nav><main id="lesson"></main></div></div>
+<script>
+const COURS=[{"m":"Formatech","t":"Bienvenue","k":"texte","c":"Bienvenue dans la formation Informatique bureautique, proposée par Formatech. La bureautique regroupe les outils informatiques utilisés au bureau : traitement de texte, tableur, présentations, e-mail et internet.\n\nChaque module se termine par un quiz. Toutes les questions sont obligatoires et une réponse validée ne peut plus être modifiée. À la fin, un examen final de 15 questions vous attend."},{"m":"Formatech","t":"Plan de la formation","k":"texte","c":"- Module 1 : Les bases de l'ordinateur et des fichiers\n- Module 2 : Word, le traitement de texte\n- Module 3 : Excel, le tableur\n- Module 4 : PowerPoint, les présentations\n- Module 5 : Internet, e-mail et sécurité\n- Module 6 : Organiser son travail numérique\n- Examen final et certificat"},{"m":"Module 1 — Les bases de l'ordinateur et des fichiers","t":"Objectifs du module","k":"texte","c":"À la fin de ce module, vous serez capable de :\n- Distinguer matériel et logiciel\n- Utiliser les fichiers et les dossiers\n- Sauvegarder son travail"},{"m":"Module 1 — Les bases de l'ordinateur et des fichiers","t":"1.1 — Matériel et logiciel","k":"texte","c":"Le matériel (hardware) est la partie physique : écran, clavier, souris, unité centrale, imprimante. Le logiciel (software) fait fonctionner l'ordinateur : le système d'exploitation (par exemple Windows) et les programmes (Word, Excel, navigateur).\n\nL'ordinateur a besoin des deux pour travailler."},{"m":"Module 1 — Les bases de l'ordinateur et des fichiers","t":"1.2 — Fichiers et dossiers","k":"texte","c":"Un fichier contient votre travail (une lettre, un tableau). Un dossier sert à ranger plusieurs fichiers. Donnez des noms clairs : « Facture_Janvier » est mieux que « document1 ».\n\nRaccourcis utiles :\n- Ctrl + C : copier\n- Ctrl + V : coller\n- Ctrl + S : enregistrer"},{"m":"Module 1 — Les bases de l'ordinateur et des fichiers","t":"1.3 — Sauvegarder son travail","k":"texte","c":"Enregistrez souvent. Faites aussi une copie sur une clé USB (Universal Serial Bus) ou dans un service en ligne, car un ordinateur peut tomber en panne."},{"m":"Module 1 — Les bases de l'ordinateur et des fichiers","t":"Exercices pratiques","k":"texte","c":"Exercice 1 : Créez un dossier « Formation » avec 3 sous-dossiers et classez-y 3 fichiers.\n\nExercice 2 : Copiez ce dossier sur une clé USB."},{"m":"Module 1 — Les bases de l'ordinateur et des fichiers","t":"Quiz de fin de module","k":"quiz","q":[{"q":"Quel élément est du matériel ?","o":["Word","Windows","Le clavier"],"a":2},{"q":"Quel raccourci enregistre un document ?","o":["Ctrl + S","Ctrl + V","Ctrl + C"],"a":0},{"q":"Pourquoi faire une copie de sauvegarde ?","o":["Pour effacer ses fichiers","Pour ne pas perdre son travail en cas de panne","Pour ralentir l'ordinateur"],"a":1},{"q":"Expliquez la différence entre un fichier et un dossier.","r":"Un fichier contient un travail (lettre, tableau) ; un dossier sert à ranger plusieurs fichiers."}]},{"m":"Module 2 — Word, le traitement de texte","t":"Objectifs du module","k":"texte","c":"À la fin de ce module, vous serez capable de :\n- Écrire et mettre en forme un document\n- Utiliser titres, listes et tableaux\n- Imprimer ou exporter en PDF"},{"m":"Module 2 — Word, le traitement de texte","t":"2.1 — Écrire et mettre en forme","k":"texte","c":"Word sert à écrire des lettres, des CV et des rapports. Dans l'onglet Accueil, choisissez la police, la taille, le gras, l'italique et l'alignement.\n\nUtilisez une seule police et une taille lisible (11 ou 12). Vérifiez l'orthographe avant d'envoyer."},{"m":"Module 2 — Word, le traitement de texte","t":"2.2 — Titres, listes et tableaux","k":"texte","c":"Les styles de titres structurent un long document et permettent de créer un sommaire automatique. Les listes à puces présentent les idées clés.\n\nUn tableau (onglet Insertion) organise des informations en lignes et en colonnes."},{"m":"Module 2 — Word, le traitement de texte","t":"2.3 — Imprimer et exporter en PDF","k":"texte","c":"Avant d'imprimer, regardez l'aperçu pour vérifier la mise en page.\n\nPDF signifie Portable Document Format : ce format garde la mise en page sur tous les appareils. Choisissez « Enregistrer sous » puis PDF pour envoyer un document difficile à modifier."},{"m":"Module 2 — Word, le traitement de texte","t":"Exercices pratiques","k":"texte","c":"Exercice 1 : Rédigez une lettre de demande d'emploi d'une page avec un titre, des paragraphes et une liste.\n\nExercice 2 : Insérez un tableau de 3 colonnes (produit, quantité, prix) et exportez le document en PDF."},{"m":"Module 2 — Word, le traitement de texte","t":"Quiz de fin de module","k":"quiz","q":[{"q":"Quel onglet contient les outils de police et d'alignement ?","o":["Affichage","Révision","Accueil"],"a":2},{"q":"Pourquoi utiliser les styles de titres ?","o":["Pour structurer le document et créer un sommaire","Pour changer la couleur de l'écran","Pour supprimer les fautes"],"a":0},{"q":"Le format PDF…","o":["Sert uniquement aux images","Garde la mise en page sur tous les appareils","Efface le document"],"a":1},{"q":"Citez trois règles pour un document Word bien présenté.","r":"Une seule police lisible, des titres et paragraphes clairs, une vérification de l'orthographe avant l'envoi."}]},{"m":"Module 3 — Excel, le tableur","t":"Objectifs du module","k":"texte","c":"À la fin de ce module, vous serez capable de :\n- Comprendre cellules, lignes et colonnes\n- Utiliser des formules simples\n- Créer un tableau et un graphique"},{"m":"Module 3 — Excel, le tableur","t":"3.1 — Cellules, lignes et colonnes","k":"texte","c":"Excel est un tableur : il calcule et organise des données. Les colonnes portent des lettres (A, B, C) et les lignes des numéros (1, 2, 3).\n\nUne cellule est le croisement d'une colonne et d'une ligne, par exemple B3. Mettez des titres clairs en première ligne."},{"m":"Module 3 — Excel, le tableur","t":"3.2 — Les formules","k":"texte","c":"Toute formule commence par le signe =.\n- =B2+C2 : addition\n- =B2*C2 : multiplication\n- =SOMME(B2:B10) : total d'une plage\n- =MOYENNE(B2:B10) : moyenne\n\nSi vous changez un nombre, le résultat se met à jour automatiquement."},{"m":"Module 3 — Excel, le tableur","t":"3.3 — Les graphiques","k":"texte","c":"Sélectionnez vos données, puis Insertion > Graphique. Les colonnes comparent, les courbes montrent une évolution, les secteurs montrent des parts. Donnez toujours un titre clair au graphique."},{"m":"Module 3 — Excel, le tableur","t":"Exercices pratiques","k":"texte","c":"Exercice 1 : Créez un tableau de ventes (produit, quantité, prix unitaire, total) avec la formule du total.\n\nExercice 2 : Ajoutez =SOMME pour le total général et créez un graphique en colonnes."},{"m":"Module 3 — Excel, le tableur","t":"Quiz de fin de module","k":"quiz","q":[{"q":"Une formule Excel commence par…","o":["La lettre F","Le signe #","Le signe ="],"a":2},{"q":"Que calcule =SOMME(B2:B10) ?","o":["Le total des cellules de B2 à B10","La moyenne de B2 à B10","Le nombre de lignes"],"a":0},{"q":"Quel graphique montre bien une évolution dans le temps ?","o":["Un tableau vide","Une courbe","Une photo"],"a":1},{"q":"Que désigne la cellule B3 ?","r":"Le croisement de la colonne B et de la ligne 3."}]},{"m":"Module 4 — PowerPoint, les présentations","t":"Objectifs du module","k":"texte","c":"À la fin de ce module, vous serez capable de :\n- Créer des diapositives claires\n- Respecter les bonnes pratiques\n- Présenter avec assurance"},{"m":"Module 4 — PowerPoint, les présentations","t":"4.1 — Créer des diapositives","k":"texte","c":"PowerPoint sert à présenter des idées avec des diapositives. Une idée par diapositive, un titre court, peu de texte et des images utiles.\n\nChoisissez un thème simple et gardez les mêmes couleurs et polices partout."},{"m":"Module 4 — PowerPoint, les présentations","t":"4.2 — Bonnes pratiques","k":"texte","c":"Écrivez 5 lignes au maximum par diapositive, avec un texte lisible (24 points ou plus). Utilisez des contrastes forts : texte foncé sur fond clair. Limitez les animations, car elles distraient."},{"m":"Module 4 — PowerPoint, les présentations","t":"4.3 — Présenter","k":"texte","c":"Préparez votre présentation et répétez à voix haute. Regardez votre public et ne lisez pas les diapositives mot à mot.\n\nLe mode Diaporama (touche F5) affiche la présentation en plein écran."},{"m":"Module 4 — PowerPoint, les présentations","t":"Exercices pratiques","k":"texte","c":"Exercice 1 : Créez une présentation de 5 diapositives pour présenter votre activité.\n\nExercice 2 : Répétez-la à voix haute en moins de 5 minutes."},{"m":"Module 4 — PowerPoint, les présentations","t":"Quiz de fin de module","k":"quiz","q":[{"q":"Combien d'idées principales par diapositive ?","o":["Dix","Aucune","Une seule"],"a":2},{"q":"Quelle touche lance le diaporama ?","o":["F5","F1","Échap"],"a":0},{"q":"Quel texte est le plus lisible ?","o":["Texte gris clair sur fond blanc","Texte foncé sur fond clair","Texte jaune sur fond blanc"],"a":1},{"q":"Donnez deux conseils pour une bonne diapositive.","r":"Peu de texte avec un titre court ; des images utiles et des couleurs bien lisibles."}]},{"m":"Module 5 — Internet, e-mail et sécurité","t":"Objectifs du module","k":"texte","c":"À la fin de ce module, vous serez capable de :\n- Rechercher efficacement sur internet\n- Écrire un e-mail professionnel\n- Protéger ses comptes"},{"m":"Module 5 — Internet, e-mail et sécurité","t":"5.1 — Rechercher sur internet","k":"texte","c":"Utilisez un navigateur (Chrome, Firefox) et un moteur de recherche comme Google. Tapez des mots précis. Comparez plusieurs sources et vérifiez la date et l'auteur avant de croire une information."},{"m":"Module 5 — Internet, e-mail et sécurité","t":"5.2 — L'e-mail professionnel","k":"texte","c":"Un e-mail contient un destinataire, un objet clair, un message poli et une signature. Joignez vos fichiers avec le trombone.\n\nRelisez avant d'envoyer : un e-mail envoyé ne se reprend pas."},{"m":"Module 5 — Internet, e-mail et sécurité","t":"5.3 — Sécurité","k":"texte","c":"Utilisez des mots de passe longs et différents pour chaque compte. Ne partagez jamais votre mot de passe ni les codes reçus par SMS (Short Message Service, message texte).\n\nMéfiez-vous des liens et pièces jointes inconnus (hameçonnage) et gardez votre antivirus et vos mises à jour actifs."},{"m":"Module 5 — Internet, e-mail et sécurité","t":"Exercices pratiques","k":"texte","c":"Exercice 1 : Rédigez un e-mail professionnel pour demander un devis à un fournisseur.\n\nExercice 2 : Choisissez un mot de passe solide en suivant les règles (ne l'écrivez nulle part ici)."},{"m":"Module 5 — Internet, e-mail et sécurité","t":"Quiz de fin de module","k":"quiz","q":[{"q":"Un bon objet d'e-mail est…","o":["Vide","Très long","Clair et précis"],"a":2},{"q":"Un mot de passe solide est…","o":["Long et différent pour chaque compte","Le même partout","Votre date de naissance"],"a":0},{"q":"Face à un lien inconnu reçu par message, il faut…","o":["Le transférer à tous","Ne pas cliquer et vérifier l'expéditeur","Cliquer vite"],"a":1},{"q":"Citez deux règles pour sécuriser vos comptes.","r":"Mots de passe longs et différents ; ne jamais partager ses codes ; éviter les liens inconnus."}]},{"m":"Module 6 — Organiser son travail numérique","t":"Objectifs du module","k":"texte","c":"À la fin de ce module, vous serez capable de :\n- Planifier ses tâches avec un agenda\n- Travailler avec des documents partagés\n- Gagner du temps avec les raccourcis"},{"m":"Module 6 — Organiser son travail numérique","t":"6.1 — Agenda et tâches","k":"texte","c":"Notez vos rendez-vous et vos tâches dans un agenda (téléphone ou ordinateur). Classez-les par priorité : l'urgent et l'important d'abord. Un rappel évite les oublis."},{"m":"Module 6 — Organiser son travail numérique","t":"6.2 — Travailler en ligne","k":"texte","c":"Les documents partagés en ligne (par exemple Google Docs ou Google Sheets) permettent de travailler à plusieurs en même temps et de garder une version à jour. Réglez qui peut lire ou modifier."},{"m":"Module 6 — Organiser son travail numérique","t":"6.3 — Gagner du temps","k":"texte","c":"Apprenez quelques raccourcis :\n- Ctrl + Z : annuler\n- Ctrl + A : tout sélectionner\n- Ctrl + F : rechercher\n- Ctrl + P : imprimer\n\nRangez vos fichiers au fur et à mesure."},{"m":"Module 6 — Organiser son travail numérique","t":"Exercices pratiques","k":"texte","c":"Exercice 1 : Faites votre planning de la semaine dans un agenda avec 3 rappels.\n\nExercice 2 : Partagez un document en ligne avec une personne en lecture seule."},{"m":"Module 6 — Organiser son travail numérique","t":"Quiz de fin de module","k":"quiz","q":[{"q":"Ctrl + Z permet de…","o":["Imprimer","Enregistrer","Annuler la dernière action"],"a":2},{"q":"Quelle tâche faire en premier ?","o":["Celle qui est urgente et importante","Celle qui n'est ni urgente ni importante","La plus facile seulement"],"a":0},{"q":"L'avantage d'un document partagé en ligne est que…","o":["Il disparaît chaque soir","Plusieurs personnes peuvent y travailler en même temps","Personne ne peut le lire"],"a":1},{"q":"Citez deux raccourcis clavier et leur utilité.","r":"Ctrl + Z annule la dernière action ; Ctrl + F recherche un mot dans un document."}]},{"m":"Examen final","t":"Examen final (15 questions)","k":"exam","q":[{"g":"Partie 1 — Vrai ou faux (3 questions)","q":"Le clavier est un logiciel.","o":["Vrai","Faux"],"a":1},{"q":"Une formule Excel commence par le signe =.","o":["Vrai","Faux"],"a":0},{"q":"Il est conseillé d'utiliser le même mot de passe pour tous ses comptes.","o":["Vrai","Faux"],"a":1},{"q":"Quel raccourci permet de copier ?","o":["Ctrl + V","Ctrl + S","Ctrl + C"],"a":2,"g":"Partie 2 — Choisir la bonne réponse (8 questions)"},{"q":"Pour structurer un long document Word, on utilise…","o":["Les styles de titres","La gomme","Le diaporama"],"a":0},{"q":"Le format PDF sert à…","o":["Créer un graphique","Garder la mise en page sur tous les appareils","Calculer des formules"],"a":1},{"q":"Que fait =SOMME(B2:B10) ?","o":["Elle supprime la colonne B","Elle trie les données","Elle calcule le total des cellules B2 à B10"],"a":2},{"q":"Combien d'idées principales faut-il par diapositive ?","o":["Une","Dix","Vingt"],"a":0},{"q":"Quel est le rôle de l'objet d'un e-mail ?","o":["Remplacer la signature","Résumer clairement le sujet du message","Décorer l'e-mail"],"a":1},{"q":"L'hameçonnage consiste à…","o":["Réparer un ordinateur","Imprimer plus vite","Voler des informations avec de faux messages ou liens"],"a":2},{"q":"Quelle touche lance le diaporama dans PowerPoint ?","o":["F5","F1","F12"],"a":0},{"g":"Partie 3 — Compléter (2 questions)","q":"Une ______ est le croisement d'une colonne et d'une ligne dans Excel.","f":1,"r":"cellule","alt":[]},{"q":"Le ______ sert à ranger plusieurs fichiers dans l'ordinateur.","f":1,"r":"dossier","alt":[]},{"g":"Partie 4 — Réponse écrite (2 questions)","q":"Expliquez en 3 ou 4 phrases comment vous sauvegardez et protégez vos fichiers importants.","r":"Je copie mes fichiers sur une clé USB et en ligne, j'utilise des mots de passe longs et je garde mon antivirus à jour.","m":25},{"q":"Décrivez les étapes pour créer un tableau de ventes avec un total dans Excel.","r":"Je saisis les titres et les données (produit, quantité, prix), j'écris la formule du total pour chaque ligne, puis j'utilise =SOMME pour le total général.","m":25}]},{"m":"Formatech","t":"Félicitations !","k":"texte","c":"Félicitations ! Vous avez terminé la formation Informatique bureautique. Pratiquez chaque jour avec de vrais documents pour devenir rapide et à l'aise. Votre certificat de réussite DUVAMAT vous sera remis après la correction de votre examen final."}];
+let M=[],cur=0,max=0,auto=false,rate=1,tok=0,EX=0,KEY="fmt_bur";
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+let ANS={};
+const isQ=s=>s.k=="quiz"||s.k=="exam";
+const nm=x=>String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/^(le|la|les|l'|un|une)\s*/,"").trim();
+const okf=(q,v)=>[q.r,...(q.alt||[])].some(x=>nm(x)==nm(v));
+const get=i=>(ANS[cur]||{})[i];
+function put(i,v){(ANS[cur]=ANS[cur]||{})[i]=v;try{localStorage.setItem(KEY+"_a",JSON.stringify(ANS))}catch(e){}}
+function done(){const s=M[cur];return !isQ(s)||s.q.every((_,i)=>get(i)!==undefined)}
+function debut(c){
+  M=c;cur=0;max=0;EX=M.findIndex(s=>s.k=="exam");
+  try{ANS=JSON.parse(localStorage.getItem(KEY+"_a")||"{}")}catch(e){ANS={}}
+  try{max=Math.min(+localStorage.getItem(KEY)||0,M.length-1);cur=max}catch(e){}
+  render();
+}
+function fmt(t){
+  let h="",md="";const close=()=>{h+=md=="ul"?"</ul>":md=="tb"?"</table>":"";md=""};
+  t.split("\n").forEach(l=>{l=l.trim();
+    if(!l){close();return}
+    if(l[0]=="|"){
+      if(/^\|[\s\-|:]+\|?$/.test(l))return;
+      const c=l.replace(/^\||\|$/g,"").split("|").map(x=>esc(x.trim()));
+      if(md!="tb"){close();md="tb";h+="<table><tr>"+c.map(x=>"<th>"+x+"</th>").join("")+"</tr>"}
+      else h+="<tr>"+c.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+      return}
+    if(/^[-•]\s/.test(l)){if(md!="ul"){close();md="ul";h+="<ul>"}h+="<li>"+esc(l.replace(/^[-•]\s+/,""))+"</li>";return}
+    close();h+="<p>"+esc(l)+"</p>"});
+  close();return h;
+}
+
+function qin(q,i){
+  const v=get(i),L=v!==undefined,n=`<p><b>${i+1}. ${esc(q.q)}</b></p>`;
+  if(q.o)return n+q.o.map((o,j)=>`<button class="opt${L?(j==q.a?" good":j==v?" bad":""):""}"${L?" disabled":""} onclick="rep(${i},${j})">${esc(o)}</button>`).join("")+(L?`<div class="fb">${v==q.a?"✅ Bonne réponse !":"❌ Mauvaise réponse. La bonne réponse est en vert."}</div>`:"");
+  const val=L?esc(v).replace(/"/g,"&quot;"):"";
+  const f=q.f?`<input class="ans" id="in${i}" placeholder="Votre réponse" autocomplete="off" value="${val}"${L?" disabled":""}>`
+             :`<textarea class="ans" id="in${i}" rows="4" placeholder="Écrivez votre réponse ici…"${L?" disabled":""}>${L?esc(v):""}</textarea>`;
+  let r="";
+  if(L)r=q.f?`<div class="fb">${okf(q,v)?"✅ Correct !":"❌ Réponse attendue : <b>"+esc(q.r)+"</b>"}</div>`
+            :`<div class="fb">📝 Réponse enregistrée. Exemple de réponse : <i>${esc(q.r)}</i></div>`;
+  return n+f+(L?"":`<button class="btn2" onclick="valider(${i})">Valider ma réponse</button><div class="msg" id="e${i}"></div>`)+r;
+}
+function rep(i,j){if(get(i)!==undefined)return;put(i,j);$("q"+i).innerHTML=qin(M[cur].q[i],i);upd()}
+function valider(i){
+  if(get(i)!==undefined)return;
+  const q=M[cur].q[i],v=$("in"+i).value.trim(),min=q.f?1:(q.m||3);
+  if(v.length<min){$("e"+i).textContent=q.f?"Écrivez votre réponse.":"Écrivez votre réponse ("+min+" caractères minimum).";return}
+  put(i,v);$("q"+i).innerHTML=qin(q,i);upd();
+}
+function score(s){let n=0,t=0;s.q.forEach((q,i)=>{if(q.o){t++;if(get(i)==q.a)n++}else if(q.f){t++;if(okf(q,get(i)||""))n++}});return[n,t]}
+function upd(){
+  const s=M[cur];if(!isQ(s))return;
+  const n=s.q.filter((_,i)=>get(i)!==undefined).length,ok=n==s.q.length;
+  if($("nx"))$("nx").disabled=!ok;
+  $("need").textContent=ok?"":`Répondez à toutes les questions pour continuer (${n}/${s.q.length}).`;
+  if(ok){const[a,t]=score(s),w=s.q.some(q=>!q.o&&!q.f);
+    $("sc").innerHTML=`<b>Résultat : ${a} / ${t}</b> (questions corrigées automatiquement)`+(w?(s.k=="exam"?"<br>Les 2 réponses écrites seront corrigées par le formateur.":"<br>Comparez votre réponse écrite avec l'exemple."):"")}
+  else $("sc").innerHTML="";
+}
+
+const R=(x,y,w,h,t,c="ib",s=15)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>`+(t?`<text class="${c=="ib"?"it":"iw"}" x="${x+w/2}" y="${y+h/2+s/3}" text-anchor="middle" style="font-size:${s}px">${t}</text>`:"");
+const T=(x,y,t,a="start",s=15,c="it")=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}" style="font-size:${s}px">${t}</text>`;
+const A=(x1,y1,x2,y2)=>`<line class="ia" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#ar)"/>`;
+const LN=(x,y,w)=>`<line class="il" x1="${x}" y1="${y}" x2="${x+w}" y2="${y}"/>`;
+const SV=b=>`<svg class="ill" viewBox="0 0 480 190" role="img"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--pri)"/></marker></defs>${b}</svg>`;
+const ILL={
+"1.1":()=>SV(R(20,15,200,145,"")+T(120,42,"MATÉRIEL","middle")+R(35,55,80,34,"Écran","ib",13)+R(125,55,80,34,"Clavier","ib",13)+R(35,100,80,34,"Souris","ib",13)+R(125,100,80,34,"Unité","ib",13)+T(240,100,"+","middle",34)+R(260,15,200,145,"")+T(360,42,"LOGICIEL","middle")+R(275,55,80,34,"Windows","ib",13)+R(365,55,80,34,"Word","ib",13)+R(275,100,80,34,"Excel","ib",13)+R(365,100,80,34,"Internet","ib",13)+T(240,182,"L'ordinateur a besoin des deux","middle",14,"is")),
+"1.2":()=>SV(R(15,12,150,34,"📁 Formation","ip")+`<path class="ia" d="M40 46V152M40 76H60M40 114H60M40 152H60" style="stroke-width:2"/>`+R(60,60,130,32,"📁 Word","ib",14)+R(60,98,130,32,"📁 Excel","ib",14)+R(60,136,130,32,"📁 PowerPoint","ib",14)+A(192,76,270,76)+A(192,114,270,114)+A(192,152,270,152)+R(272,60,190,32,"📄 Lettre.docx","ib",14)+R(272,98,190,32,"📄 Ventes.xlsx","ib",14)+R(272,136,190,32,"📄 Projet.pptx","ib",14)),
+"1.3":()=>SV(R(20,60,130,70,"💻 Ordinateur","ib",16)+A(152,85,290,48)+A(152,105,290,142)+R(292,15,170,60,"💾 Clé USB","ib",17)+R(292,115,170,60,"☁️ En ligne","ib",17)+T(220,186,"Deux copies valent mieux qu'une","middle",13,"is")),
+"2.1":()=>SV(R(15,10,450,112,"")+R(25,18,80,26,"Accueil","ip",14)+T(130,37,"Insertion")+T(215,37,"Mise en page")+T(335,37,"Révision")+R(30,56,120,34,"Calibri 12","ib",14)+R(160,56,36,34,"<tspan font-weight='900'>G</tspan>","ib")+R(204,56,36,34,"<tspan font-style='italic'>I</tspan>","ib")+R(248,56,36,34,"<tspan text-decoration='underline'>S</tspan>","ib")+R(310,56,36,34,"≡","ib",20)+R(352,56,36,34,"☰","ib",20)+R(394,56,36,34,"≣","ib",20)+T(240,108,"Onglet Accueil : police, taille, gras, italique, alignement","middle",13,"is")+LN(60,145,300)+LN(60,160,260)+LN(60,175,320)),
+"2.2":()=>SV([0,1,2].map(i=>R(15+i*155,12,140,140,"")).join("")+R(28,26,90,16,"","ip")+LN(30,62,100)+LN(30,80,80)+LN(30,98,100)+LN(30,116,60)+T(85,174,"Titres","middle",14)+[0,1,2].map(i=>`<circle cx="${185}" cy="${40+i*30}" r="5" fill="var(--pri)"/>`+LN(200,40+i*30,80)).join("")+T(240,174,"Listes","middle",14)+[0,1,2].map(r=>[0,1,2].map(c=>R(338+c*40,30+r*32,38,30,"","ib")).join("")).join("")+T(395,174,"Tableaux","middle",14)),
+"2.3":()=>SV(R(25,35,120,110,"Word","ib",22)+A(155,90,255,90)+T(205,78,"Enregistrer sous","middle",13,"is")+R(265,35,120,110,"PDF","ip",24)+T(240,176,"Le PDF garde la mise en page sur tous les appareils","middle",13,"is")),
+"3.1":()=>SV(["A","B","C","D"].map((l,i)=>R(60+i*95,10,95,28,l,"ip",14)).join("")+[1,2,3,4].map((n,r)=>R(15,40+r*30,45,30,n,"ip",14)+[0,1,2,3].map(c=>`<rect class="${r==2&&c==1?"ig":"ib"}" x="${60+c*95}" y="${40+r*30}" width="95" height="30" rx="2"${r==2&&c==1?' style="opacity:.55"':''}/>`).join("")).join("")+T(240,184,"Cellule B3 = colonne B + ligne 3","middle",14)),
+"3.2":()=>SV(["Produit","Qté","Prix","Total"].map((l,i)=>R(30+i*105,12,105,30,l,"ip",14)).join("")+["Riz","10","250","=B2*C2"].map((l,i)=>R(30+i*105,42,105,32,l,i==3?"ig":"ib",14)).join("")+A(400,78,400,108)+T(400,132,"2 500","middle",26)+T(30,162,"=SOMME(D2:D5) → total général","start",14,"is")+T(30,182,"Si un nombre change, le résultat se met à jour","start",13,"is")),
+"3.3":()=>SV([30,52,40,66].map((h,i)=>`<rect class="${i==3?"ig":"ip"}" x="${28+i*30}" y="${130-h}" width="22" height="${h}" rx="3"/>`).join("")+`<polyline points="190,120 220,95 250,105 290,50" fill="none" stroke="var(--pri)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`+`<circle cx="395" cy="85" r="46" class="ib"/><path d="M395 85V39A46 46 0 0 1 436 106Z" class="ip"/><path d="M395 85L436 106A46 46 0 0 1 380 130Z" class="ig"/>`+T(85,160,"Colonnes","middle",14)+T(240,160,"Courbe","middle",14)+T(395,160,"Secteurs","middle",14)+T(85,180,"comparer","middle",13,"is")+T(240,180,"évolution","middle",13,"is")+T(395,180,"parts","middle",13,"is")),
+"4.1":()=>SV(R(110,12,260,150,"")+R(126,26,170,18,"","ip")+[0,1,2].map(i=>`<circle cx="134" cy="${66+i*24}" r="4" fill="var(--pri)"/>`+LN(146,66+i*24,90)).join("")+R(300,62,55,50,"🖼️","ib",26)+T(240,184,"Un titre court, une idée, une image utile","middle",13,"is")),
+"4.2":()=>SV(R(20,12,210,140,"")+R(36,26,120,16,"","ip")+LN(38,66,120)+LN(38,86,90)+LN(38,106,110)+T(125,176,"✓ Clair et lisible","middle",15)+R(250,12,210,140,"")+R(266,26,60,12,"","ip")+[0,1,2,3,4,5,6,7,8].map(i=>`<line class="il" style="stroke-width:3" x1="266" y1="${52+i*11}" x2="${430-(i%3)*18}" y2="${52+i*11}"/>`).join("")+T(355,176,"✗ Trop de texte","middle",15)),
+"4.3":()=>SV(R(25,45,100,90,"F5","ip",36)+A(135,90,205,90)+R(215,25,240,130,"")+R(230,40,150,16,"","ip")+LN(232,78,150)+LN(232,98,110)+T(335,140,"Diaporama","middle",16)+T(240,184,"Touche F5 : présentation en plein écran","middle",13,"is")),
+"5.1":()=>SV(R(15,10,450,170,"")+R(28,22,424,32,"🔍 comment faire une facture","ib",15)+R(28,66,424,30,"Résultat 1 : guide complet ✓","ib",14)+R(28,104,424,30,"Résultat 2 : article récent","ib",14)+R(28,142,424,30,"Résultat 3 : forum à vérifier","ib",14)),
+"5.2":()=>SV(R(15,8,450,175,"")+T(30,38,"À :","start",15,"is")+T(80,38,"client@exemple.com")+LN(26,48,430)+T(30,70,"Objet :","start",15,"is")+T(100,70,"Demande de devis")+LN(26,80,430)+LN(32,108,360)+LN(32,128,300)+LN(32,148,330)+R(330,150,120,26,"Envoyer ➤","ip",14)+T(40,170,"📎 pièce jointe","start",13,"is")),
+"5.3":()=>SV(T(70,115,"🔒","middle",80)+[["Mot de passe long et unique"],["Ne jamais partager ses codes"],["Méfiance : liens inconnus"]].map((a,i)=>R(150,22+i*52,310,42,"✓ "+a[0],"ib",15)).join("")),
+"6.1":()=>SV(["Lun","Mar","Mer","Jeu","Ven"].map((d,i)=>R(18+i*88,12,82,26,d,"ip",14)).join("")+R(18,48,82,38,"Devis","ig",13)+R(106,48,82,38,"Appel","ib",13)+R(194,100,82,38,"Stock","ib",13)+R(282,48,82,38,"Facture","ig",13)+R(370,100,82,38,"Bilan","ib",13)+T(240,170,"Urgent et important d'abord · un rappel évite les oublis","middle",13,"is")),
+"6.2":()=>SV(R(170,15,140,125,"")+R(184,28,80,14,"","ip")+LN(186,62,100)+LN(186,82,80)+LN(186,102,100)+T(70,95,"🧑","middle",52)+A(112,92,166,92)+T(410,95,"👩","middle",52)+A(368,92,314,92)+T(240,164,"☁️ Un seul document en ligne","middle",15)+T(240,184,"Plusieurs personnes en même temps","middle",13,"is")),
+"6.3":()=>SV([["Z","Annuler"],["F","Rechercher"],["P","Imprimer"],["A","Tout sélectionner"]].map((k,i)=>R(14+i*118,30,106,64,"Ctrl + "+k[0],"ib",19)+T(67+i*118,120,k[1],"middle",13,"is")).join("")+T(240,170,"Les raccourcis font gagner du temps","middle",14))
+};
+const ill=s=>{const f=ILL[(s.t||"").split(" ")[0]];return f&&s.k=="texte"?f():""};
+const VIDEOS={"3.2": {"q": "Excel formules débutant tutoriel", "id": ""}, "2.2": {"q": "Word titres listes tableaux tutoriel débutant", "id": ""}, "4.1": {"q": "PowerPoint créer une présentation débutant tutoriel", "id": ""}};
+const ytid=u=>{u=String(u||"").trim();if(/^[\w-]{11}$/.test(u))return u;const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:""};
+const vid=s=>{const v=VIDEOS[(s.t||"").split(" ")[0]];if(!v||s.k!="texte")return"";const id=ytid(v.id);
+return `<div class="vid"><b>🎬 Pratique en vidéo</b>`+(id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="Vidéo de pratique" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><p class="mut"><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Si la vidéo ne s'affiche pas, ouvrez-la sur YouTube</a> : le cours reste ouvert ici.</p>`:`<p class="mut">Regardez des exemples en vidéo, puis revenez ici : le cours reste ouvert dans cet onglet.</p><a class="btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(v.q)}" target="_blank" rel="noopener">🔎 Chercher des vidéos d'exemple</a>`)+`</div>`};
+function render(){
+  const s=M[cur],q=isQ(s);
+  $("menu").innerHTML=`<button>${esc(s.t)}</button>`;
+  $("lesson").innerHTML=`<h2>${esc(s.t)}</h2>
+  <div class="voice"><button onclick="speak()">🔊 Écouter</button><button onclick="pauseVoice()">⏯ Pause</button><button onclick="stopVoice()">⏹ Arrêter</button><select onchange="rate=+this.value"><option value="0.85">Lent</option><option value="1" selected>Normal</option><option value="1.15">Rapide</option></select><label style="display:inline;margin:0"><input type="checkbox" style="width:auto" onchange="auto=this.checked" ${auto?'checked':''}> Lecture continue</label></div>
+  ${ill(s)}${q?`<p class="mut">${s.k=="exam"?"Les 15 questions sont obligatoires. ":"Toutes les questions sont obligatoires. "}Une réponse validée ne peut plus être modifiée.</p>`+s.q.map((x,i)=>(x.g?`<h3>${esc(x.g)}</h3>`:"")+`<div class="q" id="q${i}">${qin(x,i)}</div>`).join("")+'<div class="fb" id="sc"></div><div class="msg" id="need"></div>':fmt(s.c)}
+  ${vid(s)}<div class="act-row">${cur>0?'<button onclick="go(cur-1)">← Précédent</button>':''}${cur<M.length-1?'<button class="go" id="nx" onclick="go(cur+1)">Suivant →</button>':''}</div>`;
+  prog();
+  upd();
+}
+function ph(i){const s=M[i];if(i>=EX)return s.t=="Félicitations !"?7:6;const m=/^Module (\d+)/.exec(s.m);return m?+m[1]-1:-1}
+function prog(){
+  const P=M.map((_,i)=>ph(i)),p=P[cur];let v=0;
+  if(p==7)v=100;else if(p>=0){const L=P.map((x,i)=>x==p?i:-1).filter(i=>i>=0);v=(p+L.indexOf(cur)/L.length)/7*100}
+  $("prog").style.width=v+"%";$("pct").textContent=Math.round(v)+" %";
+  $("plabel").textContent=M[cur].m+" · étape "+(cur+1)+" sur "+M.length;
+}
+function go(i){
+  if(i>cur&&!done())return;
+  stopVoice();cur=i;if(i>max){max=i;try{localStorage.setItem(KEY,max)}catch(e){}}
+  render();scrollTo({top:0,behavior:"smooth"});
+}
+function speak(){
+  if(!("speechSynthesis" in window)){if(!document.querySelector(".nv"))document.querySelector(".voice").insertAdjacentHTML("afterend","<p class='nv'>La lecture vocale n'est pas disponible sur ce navigateur.</p>");return}
+  stopVoice();
+  const s=M[cur];
+  let t=s.t+". "+(s.q?s.q.map(x=>x.q).join(" "):s.c);
+  t=t.replace(/[|*#]/g," ").replace(/^[-•]\s*/gm,"");
+  const parts=t.split(/(?<=[.!?\n])\s+/),ch=[];let b="";
+  parts.forEach(p=>{if((b+" "+p).length>200&&b){ch.push(b);b=p}else b=b?b+" "+p:p});
+  if(b)ch.push(b);
+  const my=++tok,v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.toLowerCase().startsWith("fr"));
+  ch.forEach((c,i)=>{
+    const u=new SpeechSynthesisUtterance(c);u.lang="fr-FR";u.rate=rate;if(v)u.voice=v;
+    if(i==ch.length-1)u.onend=()=>{if(my===tok&&auto&&cur<M.length-1){if(done()){go(cur+1);speak()}}};
+    speechSynthesis.speak(u);
+  });
+}
+function pauseVoice(){if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause()}
+function stopVoice(){tok++;if("speechSynthesis" in window)speechSynthesis.cancel()}
+
+
+debut(COURS);
+</script>
+</body>
+</html>
